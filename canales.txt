@@ -1,0 +1,28 @@
+# Los canales de la lista, en el orden en que salen en la tele.
+# [Grupo] abre un grupo; debajo, un canal por línea con el nombre exacto que tiene en TDTChannels:
+# https://www.tdtchannels.com/lists/tv.m3u8
+# Para quitar un canal, borra su línea o ponle # delante.
+
+[Generales]
+La 1
+La 2
+TRECE
+El Toro TV
+
+[Noticias]
+24h
+Euronews
+Negocios TV
+El País
+
+[Deportes]
+Teledeporte
+Real Madrid TV
+
+[Cine y series]
+BOM Cine
+Squirrel
+Squirrel2
+
+[Infantil]
+Clan

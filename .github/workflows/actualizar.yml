@@ -1,0 +1,30 @@
+name: Actualizar la lista
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  push:
+    branches: [main]
+    paths: [canales.txt, generar.py]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: actualizar
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 generar.py
+      - name: Guardar si ha cambiado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lista.m3u
+          if ! git diff --cached --quiet; then
+            git commit -m "Lista actualizada"
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 2592000 ]; then
+            # GitHub apaga las tareas programadas tras 60 días sin actividad en el repositorio
+            git commit --allow-empty -m "Sin cambios en 30 días"
+          fi
+          git push
